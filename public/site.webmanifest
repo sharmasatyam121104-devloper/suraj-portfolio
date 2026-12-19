@@ -1,0 +1,23 @@
+{
+  "name": "Suraj Rajbhar — Video Editor",
+  "short_name": "Suraj Rajbhar",
+  "description": "Portfolio of Suraj Dharmraj Rajbhar, video editor specializing in Instagram Reels and YouTube Shorts.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050506",
+  "theme_color": "#050506",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

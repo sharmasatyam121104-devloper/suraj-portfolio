@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <title>Page not found — Suraj Rajbhar</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 32px 20px;
+        background:
+          radial-gradient(ellipse 60% 50% at 80% 10%, rgba(111, 0, 169, 0.38), transparent 70%),
+          radial-gradient(ellipse 50% 40% at 10% 90%, rgba(42, 63, 214, 0.22), transparent 70%),
+          #050506;
+        color: #f7f5fa;
+        font-family: "Exo", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+        text-align: center;
+      }
+      .inner { max-width: 560px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      .brand { display: inline-flex; align-items: center; gap: 11px; margin-bottom: 12px; text-decoration: none; color: inherit; }
+      .brand svg { border-radius: 10px; box-shadow: 0 8px 22px rgba(151, 0, 255, 0.35); }
+      .brand span { display: flex; flex-direction: column; text-align: left; line-height: 1; }
+      .brand strong { font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; letter-spacing: 0.12em; }
+      .brand small { margin-top: 5px; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: #c58bff; }
+      .kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #c58bff; }
+      .code { font-size: clamp(84px, 20vw, 156px); font-weight: 800; line-height: 1; text-shadow: 0 0 70px rgba(151, 0, 255, 0.5); }
+      .code span { color: #a637ff; }
+      h1 { font-size: clamp(24px, 4vw, 36px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+      p { max-width: 44ch; font-size: 15.5px; line-height: 1.7; color: #a8a4b5; }
+      a.btn {
+        display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 24px; margin-top: 8px;
+        border-radius: 11px; text-decoration: none; color: #fff; font-size: 13px; font-weight: 700;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        background: linear-gradient(135deg, #8c22d8, #6f00a9 55%, #56008a);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 12px 30px rgba(111, 0, 169, 0.42);
+      }
+      a.btn:hover { transform: translateY(-2px); }
+    </style>
+  </head>
+  <body>
+    <main class="inner">
+      <a class="brand" href="/" aria-label="Suraj Rajbhar — home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#b04bff" />
+              <stop offset="1" stop-color="#5c0091" />
+            </linearGradient>
+          </defs>
+          <rect width="32" height="32" rx="8" fill="url(#g)" />
+          <path d="M12.6 9.3v13.4a.7.7 0 0 0 1.07.6l10.1-6.7a.7.7 0 0 0 0-1.2L13.67 8.7a.7.7 0 0 0-1.07.6Z" fill="#fff" />
+          <rect x="5" y="25.5" width="22" height="2" rx="1" fill="#fff" opacity=".9" />
+        </svg>
+        <span><strong>SURAJ RAJBHAR</strong><small>Video Editor</small></span>
+      </a>
+      <p class="kicker">Error 404</p>
+      <p class="code" aria-hidden="true">4<span>0</span>4</p>
+      <h1>This frame doesn’t exist.</h1>
+      <p>The page you’re looking for may have been moved, cut, or never made it to the timeline.</p>
+      <a class="btn" href="/">&larr; Back to the portfolio</a>
+    </main>
+  </body>
+</html>
