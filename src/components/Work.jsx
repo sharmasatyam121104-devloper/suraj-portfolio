@@ -70,8 +70,7 @@ export default function Work() {
           <SectionHeading id="work-title" kicker="Selected work" title="My best edits" />
           <div className="work-aside" data-reveal style={{ '--reveal-delay': '100ms' }}>
             <p>
-              Short-form videos for Instagram Reels and YouTube Shorts. These preview slots are ready for my
-              latest edits — real thumbnails and videos are on the way.
+              Recent short-form edits for Instagram Reels. Tap any card to play the full video right here.
             </p>
             <div className={`carousel-controls ${scrollState.scrollable ? '' : 'is-static'}`}>
               <button

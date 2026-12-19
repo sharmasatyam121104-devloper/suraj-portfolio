@@ -58,7 +58,7 @@ export default function VideoModal({ project, onClose }) {
       }}
     >
       <div
-        className="project-modal"
+        className={`project-modal${hasVideo ? ' has-video' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
@@ -109,7 +109,7 @@ export default function VideoModal({ project, onClose }) {
 
         <div className="modal-info">
           <p className="project-slot-label">
-            Slot {project.slot} <span aria-hidden="true">·</span> {project.category}
+            Project {project.slot} <span aria-hidden="true">·</span> {project.category}
           </p>
           <h3 id="project-modal-title">{project.title}</h3>
           <p id="project-modal-desc" className="modal-description">
@@ -138,7 +138,7 @@ export default function VideoModal({ project, onClose }) {
           <div className="modal-note">
             <Icon name="mail" size={17} />
             <p>
-              Want to see a recent sample?{' '}
+              Want to see more samples?{' '}
               <a href={mailto}>Email me for work samples</a>.
             </p>
           </div>

@@ -11,7 +11,7 @@ export default function ProjectCard({ project, onOpen, index }) {
       >
         <img
           src={project.thumbnail}
-          alt={`${project.title} — ${project.category} preview placeholder`}
+          alt={`${project.title} — ${project.category} thumbnail`}
           width="800"
           height="800"
           loading="lazy"

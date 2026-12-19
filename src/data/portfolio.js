@@ -87,51 +87,37 @@ export const marqueeItems = [
   'Visual Presentation',
 ];
 
-// Project cards are honest preview slots. Read ASSETS_GUIDE.md to add real thumbnails
-// and preview videos, then update `title`, `category`, `format`, `duration`, `description`,
-// `thumbnail`, `video` and `hasPreview` below. Durations stay hidden until you add a real one.
+// Real Instagram Reels edited by Suraj. To add another project, put its thumbnail
+// and preview video under public/assets/projects/<id>/ and add an entry here
+// (`hasPreview: true` enables in-page video playback, `duration: null` hides the length).
 export const projects = [
   {
     id: 'project-01',
     slot: '01',
-    title: 'Reel Edit',
-    category: 'Instagram Reels',
+    title: 'Yehi Sachchai Hai — Reel 01',
+    category: 'Instagram Reel',
     format: 'Vertical · 9:16',
-    duration: null,
+    duration: '0:39',
     description:
-      'A short-form vertical edit with creative cuts, smooth transitions and an engaging visual rhythm made for Instagram Reels.',
+      'A Hindi short-form story reel from the “Yehi Sachchai Hai” series — an outdoor skit told across multiple scenes and cut for Instagram Reels.',
     tools: ['VN Video Editor', 'CapCut'],
-    thumbnail: '/assets/projects/project-01/thumbnail.svg',
-    video: null,
-    hasPreview: false,
+    thumbnail: '/assets/projects/project-01/thumbnail.webp',
+    video: '/assets/projects/project-01/preview.mp4',
+    hasPreview: true,
   },
   {
     id: 'project-02',
     slot: '02',
-    title: 'Short-Form Story',
-    category: 'YouTube Shorts',
+    title: 'Yehi Sachchai Hai — Reel 02',
+    category: 'Instagram Reel',
     format: 'Vertical · 9:16',
-    duration: null,
+    duration: '0:34',
     description:
-      'A story-led short that shapes simple clips into a clear, engaging narrative with purposeful pacing and visual presentation.',
-    tools: ['CapCut', 'VN Video Editor'],
-    thumbnail: '/assets/projects/project-02/thumbnail.svg',
-    video: null,
-    hasPreview: false,
-  },
-  {
-    id: 'project-03',
-    slot: '03',
-    title: 'Creative Cut',
-    category: 'Transitions & Pacing',
-    format: 'Short-form',
-    duration: null,
-    description:
-      'A transition-focused edit built around clean cuts, visual rhythm and creative ways of connecting one clip to the next.',
+      'A second Hindi story reel in the same series, following a group of friends through an emotional outdoor confrontation.',
     tools: ['VN Video Editor', 'CapCut'],
-    thumbnail: '/assets/projects/project-03/thumbnail.svg',
-    video: null,
-    hasPreview: false,
+    thumbnail: '/assets/projects/project-02/thumbnail.webp',
+    video: '/assets/projects/project-02/preview.mp4',
+    hasPreview: true,
   },
 ];
 

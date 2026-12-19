@@ -3,7 +3,7 @@
 A premium, modern and **extremely lightweight static portfolio website** for **Suraj Dharmraj Rajbhar**, Video Editor (Vasai, Maharashtra).
 
 - **Stack:** React 19 + Vite 8 — static, no backend, no router, no animation library, no icon package, no CSS framework.
-- **Content source of truth:** `Suraj_ressume.pdf` + the portrait supplied by Suraj. Nothing personal was invented.
+- **Content source of truth:** `Suraj_ressume.pdf`, the portrait supplied by Suraj, and the two Instagram Reels he supplied. Nothing personal was invented.
 - **Design direction:** dark premium black/purple theme, Orbitron labels + Exo body, purple glass cards, RGB tri-colour accent line, video-timeline details — adapted from the supplied Figma reference.
 - **Folder:** `C:\Suraj\Suraj Portfolio`
 
@@ -62,7 +62,7 @@ If you host under a sub-path (e.g. `username.github.io/portfolio/`), set `base: 
 2. **Hero** — "Video editor." headline, short-form tagline, intro, primary CTA ("View my edits") + resume download, fact chips, real portrait with floating timeline waveform card, "Reels + Shorts" badge and a SEQ_01 backdrop card.
 3. **About** — lead + two resume-based paragraphs, highlight chips, toolkit cards (VN Video Editor, CapCut) and the 10 resume skills.
 4. **Marquee** — lightweight CSS-only scrolling strip of editing services (pauses for reduced-motion users).
-5. **My best edits (Work)** — 3 honest project **slots** in a responsive carousel on small screens (prev/next buttons, scroll-snap, disabled states) and a clean 3-column grid on desktop. Clicking a card opens an accessible preview modal.
+5. **My best edits (Work)** — 2 real Instagram Reels (**Yehi Sachchai Hai — Reel 01** and **Reel 02**) in a responsive carousel on small screens (prev/next buttons, scroll-snap, disabled states) and a clean 2-column grid on desktop. Clicking a card opens an accessible preview modal that plays the full vertical video inline with native controls and sound.
 6. **Strengths** — three purple cards translating resume soft skills (Creativity & Visual Thinking, Attention to Detail, Willingness to Learn / Adaptability) into portfolio language.
 7. **Experience & Education** — Independent Video Editor card with resume bullets, Diploma in Mechanical Engineering (Viva Institute, 2025–2027 Expected), HSC Class XII (Maharashtra State Board, 2023), and languages (Hindi fluent, English basic).
 8. **Contact** — "Have a video in mind? Let's edit it." with email / phone / location cards and a static contact form.
@@ -73,8 +73,8 @@ If you host under a sub-path (e.g. `username.github.io/portfolio/`), set `base: 
 ### Interactions & accessibility
 
 - **Project modal:** `role="dialog"`, `aria-modal`, labelled title/description, focus moves to the close button, **Tab focus trap**, Escape / backdrop / close button all dismiss, body scroll locked, focus returns to the card that opened it.
-  - Without a video, it shows a polished "Preview coming soon" state + "Email me for work samples" mailto link.
-  - With `hasPreview: true` and a `video` path, it renders a native `<video controls playsInline autoPlay>` with the thumbnail as poster.
+  - Each project has a real thumbnail and a real vertical 9:16 preview video (`720 × 1280`, H.264 + AAC, 0:39 and 0:34, 7.5 MB and 6.9 MB). The modal renders a native `<video controls autoPlay playsInline>` with the thumbnail as poster; the video is fetched only when the modal opens, plays with sound (`object-fit: contain` so the full vertical frame is visible), and pauses/stops when the modal is closed.
+  - The same modal still supports projects without a video (`hasPreview: false`) by showing a "Preview coming soon" state + mailto link, and the Length row only appears when `duration` is set.
 - **Contact form (static):** uses native HTML validation (required name/email/message + email format), a custom short-message check, and an `aria-live` status message. On valid submit it opens the visitor's email app via `mailto:` pre-filled with name, email and message — no server required.
 - **Skip link** ("Skip to content"), semantic landmarks, one `<h1>`, logical H2/H3 order, `aria-current="location"` on the active nav link.
 - **Meaningful alt text** on the portrait and thumbnails; decorative overlays/waveform/orbs hidden from assistive tech.
@@ -88,6 +88,7 @@ If you host under a sub-path (e.g. `username.github.io/portfolio/`), set `base: 
 - Fluid type and spacing with `clamp()`, layout container capped at 1272px, designed to hold from **320px to 1920px**.
 - Breakpoints at 1280 / 1180 / 1024 / 960 / 900 / 640 / 480 / 360 px.
 - Mobile below 1024px: desktop nav is replaced by the menu toggle + full-width dropdown; below 900px the work grid becomes a swipeable carousel; below 960/640 sections stack cleanly.
+- Vertical video modal: on desktop the media column shows the full 9:16 video (contained, up to 66vh tall); on mobile (≤ 900px) the media area switches to a 9:16 frame capped at 62vh, so the video is fully visible without cropping, with project details scrolling underneath.
 - Mobile-specific polish (≤ 640px / ≤ 480px): hero role + location eyebrow fits on one row down to 320px, tighter hero spacing, About copy switches to left-aligned reading text, contact inputs use 16px text (prevents iOS focus zoom), smaller form padding, horizontally contained carousel swiping, and a footer bottom row where "Back to top" and the WhatsApp button sit cleanly on opposite sides.
 - No horizontal overflow anywhere — decorative orbs are clipped, long content wraps, images use `max-width: 100%`.
 
@@ -111,15 +112,14 @@ If you host under a sub-path (e.g. `username.github.io/portfolio/`), set `base: 
 
 ## Assets you need to add manually
 
-Real assets already in place: portrait (WebP, two sizes), resume PDF, favicon/apple icon, OG cover, fonts.
+Real assets already in place: portrait (WebP, two sizes), resume PDF, favicon/apple icon, OG cover, fonts, **2 project thumbnails** (720 × 720 WebP, 18 KB and 27 KB) and **2 project preview videos** (7.5 MB and 6.9 MB, loaded only when a card is opened).
 
-Still needed from Suraj (everything works without them using honest placeholders):
+Optional future additions from Suraj (everything works without them):
 
 | Item | Where to put it | Recommended spec |
 | --- | --- | --- |
-| **Project thumbnails (3)** | `public/assets/projects/project-01…03/` | Square 1:1 (800–1080px), WebP/JPG/PNG, real still frames from his edits. Update `thumbnail` in `src/data/portfolio.js`. |
-| **Project preview videos (3, optional)** | `public/assets/projects/project-01…03/preview.mp4` | Vertical 9:16, 720×1280 or 1080×1920, MP4 H.264/AAC (fast start) or WebM, 10–45 s, ideally under 8–10 MB. Set `video` and `hasPreview: true` in `src/data/portfolio.js`. |
-| **Project details** | `src/data/portfolio.js` → `projects` | Replace slot titles/categories/descriptions with the real edits, and add `duration` (e.g. `'0:28'`) — hidden while `null`. |
+| **More project edits** | New folder `public/assets/projects/project-03/` + a new object in `projects` in `src/data/portfolio.js` | Square 1:1 thumbnail (720–1080px, WebP) + vertical 9:16 MP4/WebM preview (720×1280 or 1080×1920, 10–45 s, ideally under 8–10 MB). Cards and the carousel extend automatically. |
+| **Replacing an existing edit** | Overwrite `public/assets/projects/project-0X/preview.mp4` and `thumbnail.webp` | Same filenames, then update `title`, `category`, `duration`, `description`, `tools` in `src/data/portfolio.js` with the real details (`0:39` and `0:34` come from the supplied files). |
 
 Full step-by-step instructions, folder map and a content quick-edit table are in **`ASSETS_GUIDE.md`**.
 
@@ -136,10 +136,10 @@ Verified against the production build (`npm run build` → `npm run preview` at 
 | File | Raw | Gzip |
 | --- | --- | --- |
 | `dist/index.html` | 3.78 kB | 1.33 kB |
-| `dist/assets/style-*.css` | 45.91 kB | 10.26 kB |
-| `dist/assets/index-*.js` | 253.78 kB | 78.36 kB |
+| `dist/assets/style-*.css` | 46.12 kB | 10.31 kB |
+| `dist/assets/index-*.js` | 253.50 kB | 78.35 kB |
 
-Plus static assets: fonts 33.6 KB total, portrait 29.7 KB (640w) / 81.5 KB (1280w, only one is downloaded), resume PDF 107 KB (on demand), thumbnails lazy-loaded (~3–4 KB SVG placeholders).
+Plus static assets: fonts 33.6 KB total, portrait 29.7 KB (640w) / 81.5 KB (1280w, only one is downloaded), resume PDF 107 KB (on demand), thumbnails 18.0 KB / 27.2 KB (720 × 720 WebP, lazy-loaded), preview videos 7.5 MB / 6.9 MB (720 × 1280, H.264 + AAC, only fetched when a project card is opened).
 
 ### Responsive checks — 16 viewports: 320, 360, 375, 390, 430, 600, 768, 900, 960, 1024, 1025, 1100, 1180, 1280, 1440, 1920 px
 
@@ -147,7 +147,7 @@ Plus static assets: fonts 33.6 KB total, portrait 29.7 KB (640w) / 81.5 KB (1280
 - No non-decorative element extends past the viewport (only the clipped hero orbs sit outside, and they are masked/clipped).
 - Header items never overlap (logo / nav / CTA / toggle): 0 overlaps at every width.
 - Hero floating cards never overlap the photo caption: 0 overlaps at every width, including 320px.
-- Project cards: 250 / 281 / 293 / 304 / 330px wide on mobile/tablet, 257 → 407px on desktop (3-up); carousel is scrollable ≤ 900px, static 3-column grid ≥ 960px.
+- Project cards: 250 / 281 / 304 / 330px wide on mobile/tablet, 395 → 623px on desktop (2-up); carousel is scrollable ≤ 900px, static 2-column grid ≥ 960px.
 - Verified capture at 320, 390, 768, 1024, 1440 and 1920; screenshots reviewed for hero, full page, work, strengths, experience, contact, footer, modal, 404.
 
 ### Functional checks
@@ -155,19 +155,21 @@ Plus static assets: fonts 33.6 KB total, portrait 29.7 KB (640w) / 81.5 KB (1280
 - **Skip link:** first Tab focuses "Skip to content" at top of viewport.
 - **Desktop nav:** clicking "Work" updates hash to `#work`, scrolls section under the header (`sectionTop 116`, `headerBottom 104`), sets active nav + `aria-current="location"`, adds scrolled header style. Mobile anchor scroll lands at `aboutTop 84` below `headerBottom 72`.
 - **Mobile menu (390px):** opens to full width (`x 0, y 71, w 390, h 432`), all links ≥ 44px tall, closes via Escape, link click and backdrop; link click scrolls to the section.
-- **Mobile carousel (390px):** track `scrollWidth 945` vs `clientWidth 328`; next button scrolls by one card (`scrollLeft 0 → 320`), prev becomes enabled, controls update dynamically.
-- **Project modal:** opens as `role="dialog"` with `aria-modal="true"`, focus on close button, body scroll locked; Tab cycles between modal controls only (focus trap verified over 8 presses); Escape, backdrop click and close button each close it, focus returns to the originating card; titles/mailto correct for all three slots; fits the 390px viewport (`370 × 632` at `x 10, y 106`) without internal scrolling. The "Length" row stays hidden while a slot has no real `duration`.
+- **Mobile carousel (390px):** track `scrollWidth 624` vs `clientWidth 328` for the 2 cards; next button scrolls by one card, prev becomes enabled, controls update dynamically.
+- **Project cards & video playback:** both cards show real thumbnails (`720 × 720` WebP, decoded `naturalWidth > 0`), "Play preview" status and real durations (`0:39`, `0:34`); titles/categories/alt text match the real Instagram Reels. No `.mp4` request is made on page load — each video is fetched only when its card is opened.
+- **Project modal:** opens as `role="dialog"` with `aria-modal="true"`, focus on close button, body scroll locked; Tab cycles between modal controls only (focus trap verified over 8 presses); Escape, backdrop click and close button each close it, focus returns to the originating card. Each modal renders `<video controls autoplay playsinline>` with the thumbnail as `poster`: playback actually advances in Chrome (Reel 01: 0.67s → 1.91s desktop, 1.63s → 2.49s mobile; Reel 02: 1.6s → 3.29s), duration reads 39.31s / 33.97s, dimensions 720 × 1280, `object-fit: contain` (full vertical frame, no crop), sound on (`muted: false`), no media error. Modal fits 1440 × 900 (`940 × 596` at y 152) and 390 × 844 (`370 × 820` at x 10, y 12, details scroll internally, video frame `294 × 523`).
 - **Contact form:** empty submit blocked by native validation (name flagged invalid, focused); short message → error status "Please add your name, email and a short project note."; valid input → success status "Your email app should open now…" and mailto navigation is attempted. (Expected `net::ERR_ABORTED` in headless Chrome for the `mailto:` hand-off; no server involved.)
 - **Resume:** link points to `/assets/resume/Suraj_Rajbhar_Resume.pdf`, `fetch()` returns HTTP 200, `application/pdf`, 107,401 bytes, `download` attribute set.
 - **404:** unknown SPA path renders NotFound (`title "Page not found — Suraj Rajbhar"`, `h1 "This frame doesn't exist."`, back link `/`, no header, no overflow, no console errors); static `/404.html` renders the same design with no overflow.
-- **Reduced motion:** with `prefers-reduced-motion: reduce`, all 21 reveal elements are visible (`opacity 1`), marquee and waveform animations compute to `none`.
+- **Reduced motion:** with `prefers-reduced-motion: reduce`, all 20 reveal elements are visible (`opacity 1`), marquee and waveform animations compute to `none`.
 - **WhatsApp button (13 widths, 320–1920px):** always inside the viewport (`132 × 46` at ≤ 360px, `148 × 50` above), 0 overlap with the footer links/email/phone/back-to-top at every width, 0 horizontal overflow added, hidden under the mobile-menu backdrop while the menu is open (backdrop receives the click instead), and clicking it in Chrome opened a new tab at `https://api.whatsapp.com/send/?phone=917796895759&text=Hi+Suraj…` (expected WhatsApp redirect from `wa.me`). Link has `target="_blank"`, `rel="noopener noreferrer"` and an `aria-label`.
 - **Mobile layout details:** hero eyebrow (role pill + location) renders on a single row at 320–600px; About paragraphs left-aligned at ≤ 640px; form fields compute to 16px on mobile. Screenshots reviewed at 320, 390 and 1440 (top, contact, footer).
 - **Console / network:** 0 console errors, 0 page errors, 0 bad HTTP responses. All images decoded (`naturalWidth > 0`) with non-empty `alt`; internal anchors all resolve to existing IDs; fonts Exo + Orbitron confirmed loaded.
 
 ### Known notes / limitations (honest)
 
-- **No real project screenshots or videos exist yet** — the three work cards are intentionally labelled placeholder slots with abstract SVG artwork and a "Preview coming soon" modal. Nothing was fabricated.
+- **Only two real projects are shown** — the supplied Instagram Reels — each with a thumbnail frame extracted from the video itself. No fake projects or screenshots were added; more edits can be added by following `ASSETS_GUIDE.md` (cards/carousel extend automatically).
+- **Video metadata:** both supplied files are 720 × 1280 (9:16), H.264 + AAC with fast start (moov before mdat), 39.3 s and 34.0 s. Titles are taken from the on-screen text ("यही सच्चाई है" → "Yehi Sachchai Hai") plus Reel 01 / Reel 02 numbering; categories are labelled "Instagram Reel". Tools list VN Video Editor & CapCut as stated in the resume.
 - **Contact form is mailto-based** (static site, no backend). It opens the visitor's email client; it does not send or store messages server-side. A real form endpoint (Formspree/Web3Forms/Netlify Forms) can be added later if needed.
 - **OG image URL is relative** until deployed; update it to the full domain (and add `canonical`/`og:url`) after going live. No canonical or `og:url` is set yet because no domain is known.
 - **Sitemap** was not added because there is no production domain yet; add `sitemap.xml` after deployment if desired.
@@ -190,7 +192,7 @@ C:\Suraj\Suraj Portfolio
 │  ├─ 404.html                 static 404 page
 │  ├─ favicon.svg, site.webmanifest, robots.txt, og-cover.png
 │  ├─ fonts/                   Exo + Orbitron variable woff2
-│  └─ assets/                  profile, resume, projects, icons
+│  └─ assets/                  profile, resume, icons, projects/project-01…02 (preview.mp4 + thumbnail.webp)
 └─ src/
    ├─ main.jsx                 React entry
    ├─ App.jsx                  layout, 404 route, reveal observer

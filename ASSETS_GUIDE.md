@@ -9,14 +9,14 @@ All content references are centralised in **`src/data/portfolio.js`**.
 | --- | --- | --- |
 | Profile photo (WebP, 640 & 1280) | `public/assets/profile/` | Real photo supplied by Suraj (optimised) |
 | Resume PDF | `public/assets/resume/Suraj_Rajbhar_Resume.pdf` | Real resume |
-| Project thumbnails (3) | `public/assets/projects/project-01…03/thumbnail.svg` | **Placeholders** — replace with real work |
-| Project preview videos | `public/assets/projects/project-0X/` | **Not supplied yet** — cards show "Preview coming soon" |
+| Project thumbnails (2) | `public/assets/projects/project-01…02/thumbnail.webp` | Real — stills taken from the supplied Reels (720 × 720 WebP) |
+| Project preview videos (2) | `public/assets/projects/project-01…02/preview.mp4` | Real — the two Instagram Reels supplied by Suraj (720 × 1280, 0:39 and 0:34) |
 | Social share cover (OG) | `public/og-cover.png` | Generated from real photo + resume facts |
 | Favicon / Apple touch icon | `public/favicon.svg`, `public/assets/icons/apple-touch-icon.png` | Brand mark (generated) |
 | Fonts (Exo, Orbitron) | `public/fonts/` | Self-hosted, open-source (OFL) |
 
-> No fake professional photos, fake client work or fake project screenshots were generated.
-> The three project cards are clearly labelled preview **slots** so they can be swapped with real edits.
+> Only real work is shown: the two Instagram Reels supplied by Suraj ("Yehi Sachchai Hai — Reel 01" and "Reel 02").
+> No fake professional photos, fake client work, fake screenshots or invented project details were added.
 
 ---
 
@@ -37,45 +37,29 @@ All content references are centralised in **`src/data/portfolio.js`**.
 - Used by the **Download Resume** button (`profile.resumeUrl` in `src/data/portfolio.js`).
 - To replace: overwrite the same filename, or change `profile.resumeUrl`. Keep the file reasonably small (under ~1 MB).
 
-## 3. Project thumbnails (PLACEHOLDERS — replace)
+## 3. Project thumbnails (real)
 
-| Slot | Placeholder file | Aspect ratio |
+| Project | File | Details |
 | --- | --- | --- |
-| 01 — Reel Edit | `public/assets/projects/project-01/thumbnail.svg` | 1:1 (800 × 800) |
-| 02 — Short-Form Story | `public/assets/projects/project-02/thumbnail.svg` | 1:1 (800 × 800) |
-| 03 — Creative Cut | `public/assets/projects/project-03/thumbnail.svg` | 1:1 (800 × 800) |
+| 01 — Yehi Sachchai Hai — Reel 01 | `public/assets/projects/project-01/thumbnail.webp` | 720 × 720, WebP, ~18 KB |
+| 02 — Yehi Sachchai Hai — Reel 02 | `public/assets/projects/project-02/thumbnail.webp` | 720 × 720, WebP, ~27 KB |
 
-The current `.svg` files are **abstract dark artwork only** (no fake screenshots, no text) so the layout looks finished while real work is added.
+- Both thumbnails are 1:1 square stills captured from the supplied videos themselves (including the on-screen title), so nothing is fabricated.
+- **To replace one:** export a still frame from your edit, square **720 × 720** or **1080 × 1080**, as WebP (quality ~80), overwrite the same filename (or update that project's `thumbnail` path in `src/data/portfolio.js`).
+- Keep the thumbnails square 1:1 — `src/components/ProjectCard.jsx` and `src/components/VideoModal.jsx` assume a square image.
 
-**To add a real thumbnail:**
+## 4. Project preview videos (real)
 
-1. Export a still frame from your edit, square **1080 × 1080** (or 800 × 800), as WebP (recommended, 80–150 KB) or JPG/PNG.
-2. Save it as `public/assets/projects/project-01/thumbnail.webp` (repeat for `project-02`, `project-03`).
-3. In `src/data/portfolio.js`, update that project's `thumbnail` path, e.g.
-   `thumbnail: '/assets/projects/project-01/thumbnail.webp'`.
-   You can delete the old `thumbnail.svg` afterwards.
-4. Update `title`, `category`, `format`, `duration` (e.g. `'0:28'`), `description` and `tools` for that slot with real details. The duration badge/label only appears when `duration` is not `null`.
-5. The `<img width="800" height="800">` attributes in `src/components/ProjectCard.jsx` and `src/components/VideoModal.jsx` assume a 1:1 image. If you use another aspect ratio, update those attributes too.
+| Project | File | Details |
+| --- | --- | --- |
+| 01 — Yehi Sachchai Hai — Reel 01 | `public/assets/projects/project-01/preview.mp4` | 720 × 1280 (9:16), 0:39, 7.5 MB, H.264 + AAC, fast start |
+| 02 — Yehi Sachchai Hai — Reel 02 | `public/assets/projects/project-02/preview.mp4` | 720 × 1280 (9:16), 0:34, 6.9 MB, H.264 + AAC, fast start |
 
-## 4. Project preview videos (MISSING — optional)
-
-The modal is already built to play a real video. Until then, every card opens a clean "Preview coming soon" state with an email link for samples.
-
-**To enable a preview video for a slot:**
-
-1. Export the edit in **vertical 9:16**:
-   - Resolution: 720 × 1280 or 1080 × 1920
-   - Format: **MP4 (H.264 + AAC)** with "fast start" enabled (or WebM)
-   - Length: 10–45 seconds, file size ideally **under 8–10 MB**
-   - Note: the modal uses `autoPlay`, so keep audio quiet or export a music-light cut; viewers can mute/unmute with the native controls.
-2. Save it under the project folder, e.g. `public/assets/projects/project-01/preview.mp4`.
-3. In `src/data/portfolio.js`, set for that project:
-   ```js
-   video: '/assets/projects/project-01/preview.mp4',
-   hasPreview: true,
-   ```
-4. The thumbnail automatically becomes the video `poster`, and the card status changes from "Preview coming soon" to **"Play preview"**.
-5. Files load lazily — the video is only fetched when a visitor opens the modal (not on page load).
+- Clicking a card opens the modal and plays the video inline: native controls, `autoPlay` with sound, `object-fit: contain` so the full vertical frame is visible, and the thumbnail is used as the poster.
+- Videos load lazily — no `.mp4` is fetched on page load; each file is requested only when its modal opens.
+- **To replace one:** overwrite `preview.mp4` (keep it vertical 9:16, **MP4 H.264 + AAC** with fast start, ideally under 8–10 MB), then update `duration` (e.g. `'0:39'`), `title`, `description` and `tools` in `src/data/portfolio.js`.
+- **To add a 3rd project:** create `public/assets/projects/project-03/` with `thumbnail.webp` and `preview.mp4`, then append an object to `projects` in `src/data/portfolio.js` (same shape, `hasPreview: true`, real `duration`). The grid and mobile carousel extend automatically.
+- The modal still supports a project without a video: set `video: null` and `hasPreview: false` and it shows the "Preview coming soon" state with an email link.
 
 ## 5. Social share cover (Open Graph)
 
@@ -122,9 +106,12 @@ public/
    │  ├─ suraj-profile-640.webp     real photo
    │  └─ suraj-profile-1280.webp    real photo
    ├─ projects/
-   │  ├─ project-01/thumbnail.svg   placeholder → replace
-   │  ├─ project-02/thumbnail.svg   placeholder → replace
-   │  └─ project-03/thumbnail.svg   placeholder → replace
+   │  ├─ project-01/
+   │  │  ├─ thumbnail.webp          real still (720×720)
+   │  │  └─ preview.mp4             real Reel 01 (0:39)
+   │  └─ project-02/
+   │     ├─ thumbnail.webp          real still (720×720)
+   │     └─ preview.mp4             real Reel 02 (0:34)
    └─ resume/
       └─ Suraj_Rajbhar_Resume.pdf   real resume
 ```
